@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window / App -->
+    <sys:String x:Key="AppTitle">Building Fees Calculator</sys:String>
+
+    <!-- Header bar -->
+    <sys:String x:Key="LabelMonth">Month</sys:String>
+    <sys:String x:Key="LabelYear">Year</sys:String>
+
+    <!-- Tenants section -->
+    <sys:String x:Key="SectionTenants">Tenants</sys:String>
+    <sys:String x:Key="ColApartment">Apt.</sys:String>
+    <sys:String x:Key="ColName">Name</sys:String>
+    <sys:String x:Key="ColPerMill">Per Mill</sys:String>
+    <sys:String x:Key="ColOptional1">Opt. Per Mill</sys:String>
+    <sys:String x:Key="ColOptional2">Opt. Per Mill 2</sys:String>
+    <sys:String x:Key="ColBill">Bill (€)</sys:String>
+
+    <!-- Expenses section -->
+    <sys:String x:Key="SectionExpenses">Expenses</sys:String>
+    <sys:String x:Key="ColExpenseName">Name</sys:String>
+    <sys:String x:Key="ColAmount">Amount (€)</sys:String>
+    <sys:String x:Key="ColSplitting">Splitting Method</sys:String>
+
+    <!-- Splitting options -->
+    <sys:String x:Key="SplitPerMill">Per Mill</sys:String>
+    <sys:String x:Key="SplitEqual">Equal</sys:String>
+    <sys:String x:Key="SplitOptional1">Optional Per Mill</sys:String>
+    <sys:String x:Key="SplitOptional2">Optional Per Mill 2</sys:String>
+
+    <!-- Totals -->
+    <sys:String x:Key="LabelTotalExpenses">Total Expenses:</sys:String>
+    <sys:String x:Key="LabelTotalBill">Total Bill:</sys:String>
+
+    <!-- Note -->
+    <sys:String x:Key="LabelNote">Note</sys:String>
+
+    <!-- Buttons -->
+    <sys:String x:Key="BtnCalculate">Calculate Bills</sys:String>
+    <sys:String x:Key="BtnRound10">Round to €0.10</sys:String>
+    <sys:String x:Key="BtnRound50">Round to €0.50</sys:String>
+    <sys:String x:Key="BtnExport">Export PDF + Excel</sys:String>
+
+    <!-- Messages -->
+    <sys:String x:Key="MsgReady">Ready. Enter data and click Calculate.</sys:String>
+    <sys:String x:Key="MsgZeroExpenses">Total expenses cannot be zero.</sys:String>
+    <sys:String x:Key="MsgPerMillError">Per mill values must add up to 1000. Current total: {0}</sys:String>
+    <sys:String x:Key="MsgOptional1Error">Optional per mill must be 0 or 1000. Current total: {0}</sys:String>
+    <sys:String x:Key="MsgOptional2Error">Optional per mill 2 must be 0 or 1000. Current total: {0}</sys:String>
+    <sys:String x:Key="MsgCalcDone">Calculation complete. Ready to export.</sys:String>
+    <sys:String x:Key="MsgInvalidInput">Invalid input — please enter valid numbers.</sys:String>
+    <sys:String x:Key="MsgCalcFirst">Please calculate bills before rounding.</sys:String>
+    <sys:String x:Key="MsgRoundError">Error while rounding bills.</sys:String>
+    <sys:String x:Key="MsgExported">Exported to: {0}</sys:String>
+    <sys:String x:Key="MsgExportError">Error exporting files.</sys:String>
+    <sys:String x:Key="MsgExportCalcFirst">Please calculate bills before exporting.</sys:String>
+
+</ResourceDictionary>

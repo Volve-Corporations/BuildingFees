@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window / App -->
+    <sys:String x:Key="AppTitle">Υπολογισμός Κοινοχρήστων</sys:String>
+
+    <!-- Header bar -->
+    <sys:String x:Key="LabelMonth">Μήνας</sys:String>
+    <sys:String x:Key="LabelYear">Έτος</sys:String>
+
+    <!-- Tenants section -->
+    <sys:String x:Key="SectionTenants">Διαμερίσματα</sys:String>
+    <sys:String x:Key="ColApartment">Δια.</sys:String>
+    <sys:String x:Key="ColName">Όνομα</sys:String>
+    <sys:String x:Key="ColPerMill">Χιλιοστά</sys:String>
+    <sys:String x:Key="ColOptional1">Προαιρ. Χιλ.</sys:String>
+    <sys:String x:Key="ColOptional2">Προαιρ. Χιλ. 2</sys:String>
+    <sys:String x:Key="ColBill">Ποσό (€)</sys:String>
+
+    <!-- Expenses section -->
+    <sys:String x:Key="SectionExpenses">Έξοδα</sys:String>
+    <sys:String x:Key="ColExpenseName">Όνομα</sys:String>
+    <sys:String x:Key="ColAmount">Ποσό (€)</sys:String>
+    <sys:String x:Key="ColSplitting">Μέθοδος Μοιράσματος</sys:String>
+
+    <!-- Splitting options -->
+    <sys:String x:Key="SplitPerMill">Χιλιοστά</sys:String>
+    <sys:String x:Key="SplitEqual">Ισόποσα</sys:String>
+    <sys:String x:Key="SplitOptional1">Προαιρετικά Χιλιοστά</sys:String>
+    <sys:String x:Key="SplitOptional2">Προαιρετικά Χιλιοστά 2</sys:String>
+
+    <!-- Totals -->
+    <sys:String x:Key="LabelTotalExpenses">Σύνολο Εξόδων:</sys:String>
+    <sys:String x:Key="LabelTotalBill">Σύνολο Χρεώσεων:</sys:String>
+
+    <!-- Note -->
+    <sys:String x:Key="LabelNote">Σημείωση</sys:String>
+
+    <!-- Buttons -->
+    <sys:String x:Key="BtnCalculate">Υπολογισμός</sys:String>
+    <sys:String x:Key="BtnRound10">Στρογγυλ. €0,10</sys:String>
+    <sys:String x:Key="BtnRound50">Στρογγυλ. €0,50</sys:String>
+    <sys:String x:Key="BtnExport">Εξαγωγή PDF + Excel</sys:String>
+
+    <!-- Messages -->
+    <sys:String x:Key="MsgReady">Έτοιμο. Εισάγετε δεδομένα και πατήστε Υπολογισμός.</sys:String>
+    <sys:String x:Key="MsgZeroExpenses">Το σύνολο των εξόδων δεν μπορεί να είναι 0.</sys:String>
+    <sys:String x:Key="MsgPerMillError">Τα χιλιοστά πρέπει να αθροίζουν 1000. Τωρινό σύνολο: {0}</sys:String>
+    <sys:String x:Key="MsgOptional1Error">Τα προαιρετικά χιλιοστά πρέπει να είναι 0 ή 1000. Τωρινό: {0}</sys:String>
+    <sys:String x:Key="MsgOptional2Error">Τα προαιρετικά χιλιοστά 2 πρέπει να είναι 0 ή 1000. Τωρινό: {0}</sys:String>
+    <sys:String x:Key="MsgCalcDone">Ο υπολογισμός ολοκληρώθηκε. Έτοιμο για εξαγωγή.</sys:String>
+    <sys:String x:Key="MsgInvalidInput">Μη έγκυρος αριθμός. Παρακαλώ εισάγετε έγκυρους αριθμούς.</sys:String>
+    <sys:String x:Key="MsgCalcFirst">Παρακαλώ υπολογίστε πρώτα τους λογαριασμούς.</sys:String>
+    <sys:String x:Key="MsgRoundError">Σφάλμα κατά τη στρογγυλοποίηση.</sys:String>
+    <sys:String x:Key="MsgExported">Εξαγωγή σε: {0}</sys:String>
+    <sys:String x:Key="MsgExportError">Σφάλμα κατά την εξαγωγή.</sys:String>
+    <sys:String x:Key="MsgExportCalcFirst">Παρακαλώ υπολογίστε πριν την εξαγωγή.</sys:String>
+
+</ResourceDictionary>

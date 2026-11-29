@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>BuildingFees</AssemblyName>
+    <RootNamespace>BuildingFees</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PDF generation -->
+    <PackageReference Include="PdfSharp" Version="6.1.1" />
+    <!-- Excel generation -->
+    <PackageReference Include="ClosedXML" Version="0.102.3" />
+  </ItemGroup>
+
+</Project>
