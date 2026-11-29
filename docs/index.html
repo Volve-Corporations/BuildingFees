@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate building fees and download PDF or Excel reports.">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>Building Fees Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 data-i18n="appTitle">Building Fees Calculator</h1>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" class="language-button active" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" class="language-button" data-language="gr" aria-pressed="false">ΕΛ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="report-details card" aria-label="Report details">
+      <label>
+        <span data-i18n="labelMonth">Month</span>
+        <input id="month" type="text" autocomplete="off">
+      </label>
+      <label>
+        <span data-i18n="labelYear">Year</span>
+        <input id="year" type="text" inputmode="numeric" autocomplete="off">
+      </label>
+      <label class="note-field">
+        <span data-i18n="labelNote">Note</span>
+        <input id="note" type="text" autocomplete="off">
+      </label>
+    </section>
+
+    <section class="card section-card" aria-labelledby="tenants-heading">
+      <div class="section-heading">
+        <h2 id="tenants-heading" data-i18n="sectionTenants">Tenants</h2>
+        <p class="summary"><span data-i18n="labelTotalBill">Total Bill:</span> <strong id="total-bill">0.00 €</strong></p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colApartment">Apt.</th>
+              <th scope="col" data-i18n="colName">Name</th>
+              <th scope="col" data-i18n="colPerMill">Per Mill</th>
+              <th scope="col" data-i18n="colOptional1">Opt. Per Mill</th>
+              <th scope="col" data-i18n="colOptional2">Opt. Per Mill 2</th>
+              <th scope="col" data-i18n="colBill">Bill (€)</th>
+            </tr>
+          </thead>
+          <tbody id="tenants-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card section-card" aria-labelledby="expenses-heading">
+      <div class="section-heading">
+        <h2 id="expenses-heading" data-i18n="sectionExpenses">Expenses</h2>
+        <p class="summary"><span data-i18n="labelTotalExpenses">Total Expenses:</span> <strong id="total-expenses">0.00 €</strong></p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colExpenseName">Name</th>
+              <th scope="col" data-i18n="colAmount">Amount (€)</th>
+              <th scope="col" data-i18n="colSplitting">Splitting Method</th>
+            </tr>
+          </thead>
+          <tbody id="expenses-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="actions-card card" aria-label="Actions">
+      <div class="action-buttons">
+        <button id="calculate-button" class="button button-primary" type="button" data-i18n="btnCalculate">Calculate Bills</button>
+        <button id="round-ten-button" class="button button-secondary" type="button" disabled data-i18n="btnRound10">Round to €0.10</button>
+        <button id="round-fifty-button" class="button button-secondary" type="button" disabled data-i18n="btnRound50">Round to €0.50</button>
+        <button id="download-pdf-button" class="button button-success" type="button" disabled data-i18n="btnPdf">Download PDF</button>
+        <button id="download-excel-button" class="button button-success" type="button" disabled data-i18n="btnExcel">Download Excel</button>
+      </div>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="privacy-note" data-i18n="privacyNote">Your entries stay in this browser and are not uploaded or saved.</p>
+  </main>
+
+  <section id="pdf-report" class="pdf-report" aria-hidden="true" hidden></section>
+</body>
+</html>

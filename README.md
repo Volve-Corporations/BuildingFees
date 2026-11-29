@@ -37,6 +37,8 @@ NuGet packages restore automatically on first build:
 BuildingFees/
 ├── App.xaml / App.xaml.cs          ← Application entry point; merges resources
 ├── BuildingFees.csproj             ← Project & NuGet references
+├── docs/                           ← Static website for GitHub Pages
+├── .github/workflows/pages.yml     ← Publishes docs/ to GitHub Pages
 │
 ├── Models/
 │   └── Models.cs                   ← TenantRow, ExpenseRow, SplittingMethod enum
@@ -122,44 +124,50 @@ To set up a local copy, copy it to `tenant_data.txt` next to the `.exe`
 tenant information. `tenant_data.txt` is excluded from Git so local names and
 values are not uploaded accidentally.
 
-## Publishing the source on GitHub
+## Updating this GitHub repository
 
 Before publishing, check that no real tenant information or other private
 details are in files you plan to upload. The local `tenant_data.txt` is ignored;
 the example file is safe to share.
 
-To publish this desktop project:
-
-1. Create a repository on GitHub. If you want the source to be public, choose
-   **Public**. Leave the options to add a README, `.gitignore`, or license
-   unchecked because this project already has files for those.
-2. Open PowerShell in this project folder and run the commands below. Replace
-   `YOUR-USERNAME` with your GitHub username and `BuildingFees` if you chose a
-   different repository name.
+This project is already connected to
+`https://github.com/gduation14-lgtm/BuildingFees`. After making changes, open
+PowerShell in the project folder and check which files will be uploaded:
 
 ```powershell
 cd "C:\Users\sihon\Documents\BuildingFees\BuildingFees"
-git init
 git add .
 git status --short
 ```
 
-Check the `git status` output before continuing: `tenant_data.txt` should not
-appear, while `tenant_data.example.txt` should. Then run:
+Make sure no private data is listed and `tenant_data.txt` does not appear.
+Then save and upload the changes:
 
 ```powershell
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/BuildingFees.git
-git push -u origin main
+git commit -m "Describe your changes"
+git push
 ```
 
-GitHub will ask you to sign in or authorize the push if needed.
+## Browser version and GitHub Pages
 
-> **Note:** Uploading this project to GitHub does not make the current WPF
-> desktop app run as a website. GitHub Pages only hosts static websites, so a
-> web version will need to be created separately before visitors can use it
-> in a browser.
+The `docs/` folder contains a browser-based version of the calculator. It
+calculates bills in the browser and lets users download PDF and Excel reports.
+Tenant and expense entries are not uploaded to a server or saved by the site.
+The export buttons use libraries loaded from public CDNs, so an internet
+connection is needed to create the files.
+
+To publish the website:
+
+1. In the GitHub repository, open **Settings → Pages** and set **Build and
+   deployment → Source** to **GitHub Actions**.
+2. Push the `docs/` folder and `.github/workflows/pages.yml` to the `main`
+   branch.
+3. Open the **Actions** tab and wait for the Pages deployment workflow to
+   finish successfully.
+
+The website will be available at
+`https://gduation14-lgtm.github.io/BuildingFees/`. Later pushes to `main`
+automatically publish website changes.
 
 ---
 
