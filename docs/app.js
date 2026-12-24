@@ -7,6 +7,7 @@
 
   const strings = {
     en: {
+      homePage: "Home page",
       appTitle: "Building Fees Calculator",
       labelMonth: "Month",
       labelYear: "Year",
@@ -61,6 +62,7 @@
       reportNote: "Note:"
     },
     gr: {
+      homePage: "Κεντρική σελίδα",
       appTitle: "Υπολογισμός Κοινοχρήστων",
       labelMonth: "Μήνας",
       labelYear: "Έτος",

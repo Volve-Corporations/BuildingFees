@@ -42,6 +42,28 @@ select {
   padding: 14px 28px;
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.home-link {
+  padding: 7px 10px;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 5px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-link:hover {
+  color: var(--blue-dark);
+  background: #fff;
+}
+
 h1 {
   margin: 0;
   font-size: 1.45rem;
@@ -229,6 +251,7 @@ tbody tr:nth-child(even) {
   cursor: pointer;
 }
 
+.home-link:focus-visible,
 .button:focus-visible,
 .language-button:focus-visible {
   outline: 3px solid #93c5fd;
